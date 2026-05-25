@@ -1,0 +1,19 @@
+version: 2
+updates:
+  # The Caddy base image + the pinned plugin version live in the Dockerfile
+  # (ARG CADDY_VERSION / ARG CLOUDFLARE_PLUGIN_VERSION via the FROM lines).
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '09:00'
+      timezone: America/Los_Angeles
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '09:00'
+      timezone: America/Los_Angeles

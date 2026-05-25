@@ -1,0 +1,18 @@
+{
+	admin off
+}
+
+headscale.example.com:8443 {
+	tls {
+		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+	}
+	# Deny Headscale's admin REST API + metrics at the public door; only the
+	# Tailscale control-protocol paths get forwarded. Mirrors the real
+	# generated Caddyfile so `caddy adapt` exercises the cloudflare plugin's
+	# Caddyfile unmarshaler end-to-end.
+	@admin path /api/v1/* /metrics
+	respond @admin 404
+	reverse_proxy baseinfra-headscale:8080 {
+		flush_interval -1
+	}
+}
